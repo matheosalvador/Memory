@@ -1,7 +1,3 @@
-# Readme...
-<<<<<<< HEAD
-Explication à propos du site-web.
-#fin readme
-=======
-Explication à propos du site-web..
->>>>>>> main
+# Readme.md
+Premier projet d'un site avec 3 jeux dessu. 
+

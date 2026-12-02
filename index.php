@@ -22,7 +22,7 @@ $recordTimeFormatted = sprintf("%02dm%02d", $minutes, $seconds);
 ?>
 
 <!DOCTYPE HTML>
-<html lang="en">
+<html lang="auto">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -59,7 +59,7 @@ include __DIR__ . '/partials/header-terminé.php';
         <a href="games/memory/index.php" class="game-option">🧠 Memory Game</a>
         <a href="games/puissance_4/index.php" class="game-option">⭕ Puissance 4</a>
         <a href="games/jeux_de_l_oie/index.php" class="game-option">🎲 Jeux de l'oie</a>
-
+        <a href="games/more_games/more_games.php" class="game-option">🎮 More games</a>
         <button id="closeGameMenu">Close</button>
     </div>
 </div>
