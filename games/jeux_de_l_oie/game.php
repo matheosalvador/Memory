@@ -5,6 +5,7 @@ error_reporting(E_ALL);
 
 session_start();
 require_once __DIR__ . '/../../utils/helper.php';
+require_once __DIR__ . '/../../utils/games.php';
 
 // --- Récupération des paramètres POST ---
 $players = isset($_POST['playerCount']) ? intval($_POST['playerCount']) : 2;
@@ -65,6 +66,7 @@ for ($i = 0; $i < $players; $i++) {
     window.PLAYER_NAMES = <?= json_encode($playerNames, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
 </script>
 
+<?= getGameIdScript(getCurrentGame()) ?>
 <script src="<?= getBaseUrl(); ?>/assets/js/game.js"></script>
 
 </body>

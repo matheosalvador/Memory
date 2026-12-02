@@ -150,7 +150,7 @@ function renderTokens() {
 // ============================================================
 function saveScore(player) {
     const payload = {
-        game_id: 3,          // ID pour "Jeu de l'oie"
+        game_id: window.GAME_ID, // injecté par la page PHP (table game)
         difficulty: "1",
         time: 0,
         data: {

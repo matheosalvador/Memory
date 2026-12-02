@@ -26,10 +26,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    $game_id    = (int)($input['game_id'] ?? 1);
+    $game_id    = (int)($input['game_id'] ?? 0);
     $difficulty = $input['difficulty'] ?? null;
     $time       = (int)($input['time'] ?? 0);
     $data       = $input['data'] ?? null; // JSON spécifique aux jeux
+
+    if ($game_id <= 0) {
+        echo json_encode(['status' => 'ERROR', 'message' => 'Missing game_id']);
+        exit;
+    }
 
     if ($difficulty === null) {
         echo json_encode(['status' => 'ERROR', 'message' => 'Missing difficulty']);
@@ -141,30 +146,31 @@ function parseDate($date) {
 }
 
 /* ---------------------------------------------------------
-   INTERPRÉTATION DYNAMIQUE DU SCORE
-   Memory → time
-   Puissance 4 → winner/turns
-   Jeu de l’oie → position/turns
+   AFFICHAGE DU SCORE (générique, pour tous les jeux)
+   - "time" > 0  → temps mm:ss (ex : Memory)
+   - sinon "data" (JSON) → "Clé: valeur — Clé: valeur"
+     ex : {"winner":"red","turns":12} → Winner: red — Turns: 12
+   Le résultat est déjà échappé (htmlspecialchars).
 --------------------------------------------------------- */
 function parseScoreDisplay(array $score) {
 
-    // Memory
-    if (!empty($score['time']) && $score['time'] > 0 && $score['game_name'] === "Power Of Memory") {
+    if (!empty($score['time']) && (int)$score['time'] > 0) {
         return parseScore($score['time']);
     }
 
-    // JSON présent pour autres jeux
     if (!empty($score['data'])) {
         $data = json_decode($score['data'], true);
 
-        if ($score['game_name'] === "Puissance 4") {
-            return "Winner: " . ($data['winner'] ?? '?') .
-                   " — Turns: " . ($data['turns'] ?? '?');
-        }
-
-        if ($score['game_name'] === "Jeu de l'oie") {
-            return "Reached: " . ($data['position'] ?? '?') .
-                   " — Turns: " . ($data['turns'] ?? '?');
+        if (is_array($data)) {
+            $parts = [];
+            foreach ($data as $key => $value) {
+                if (is_scalar($value)) {
+                    $parts[] = ucfirst(str_replace('_', ' ', $key)) . ': ' . $value;
+                }
+            }
+            if ($parts) {
+                return htmlspecialchars(implode(' — ', $parts));
+            }
         }
     }
 

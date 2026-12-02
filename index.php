@@ -3,6 +3,7 @@ session_start();
 
 require_once __DIR__ . '/utils/fonction_index_a.php';
 require_once __DIR__ . '/utils/helper.php';
+require_once __DIR__ . '/utils/games.php';
 require_once __DIR__ . '/utils/update_last_activity.php';
 
 // Définir des valeurs par défaut pour éviter les erreurs.
@@ -19,6 +20,9 @@ $recordsBeatenToday = getRecordsBeatenToday('1');
 $minutes = floor($recordTime / 60);
 $seconds = $recordTime % 60;
 $recordTimeFormatted = sprintf("%02dm%02d", $minutes, $seconds);
+
+// Liste des jeux (table `game`)
+$games = getGames();
 ?>
 
 <!DOCTYPE HTML>
@@ -56,9 +60,11 @@ include __DIR__ . '/partials/header-terminé.php';
     <div class="game-menu-content">
         <h2>Select a game</h2>
 
-        <a href="games/memory/index.php" class="game-option">🧠 Memory Game</a>
-        <a href="games/puissance_4/index.php" class="game-option">⭕ Puissance 4</a>
-        <a href="games/jeux_de_l_oie/index.php" class="game-option">🎲 Jeux de l'oie</a>
+        <?php foreach ($games as $game): ?>
+            <a href="<?= getGameUrl($game) ?>" class="game-option">
+                <?= htmlspecialchars(trim(($game['icon'] ?? '') . ' ' . $game['game_name'])) ?>
+            </a>
+        <?php endforeach; ?>
         <a href="games/more_games/more_games.php" class="game-option">🎮 More games</a>
         <button id="closeGameMenu">Close</button>
     </div>
@@ -68,18 +74,16 @@ include __DIR__ . '/partials/header-terminé.php';
 <section class="games">
     <h3  class="wline" data-audio="assets/audio/accueil/nosjeux.mp3">Our games</h3>
     <div class="games-container">
-        <figure>
-            <img src="assets/images/memory.jpg" alt="Power of memory game">
-            <figcaption data-audio="assets/audio/accueil/memorygame.mp3">Memory Game</figcaption>
-        </figure>
-        <figure>
-            <img src="assets/images/game2.jpg" alt="game2">
-            <figcaption data-audio="assets/audio/accueil/doctorwho.mp3">Jeux de l'oie </figcaption>
-        </figure>
-        <figure>
-            <img src="assets/images/game3.jpg" alt="game3">
-            <figcaption data-audio="assets/audio/accueil/puissance4.mp3">Connect 4</figcaption>
-        </figure>
+        <?php foreach ($games as $game): ?>
+            <figure>
+                <a href="<?= getGameUrl($game) ?>">
+                    <img src="<?= getGameImageUrl($game) ?>" alt="<?= htmlspecialchars($game['game_name']) ?>">
+                </a>
+                <figcaption<?php if ($audio = getGameAudioUrl($game)): ?> data-audio="<?= htmlspecialchars($audio) ?>"<?php endif; ?>>
+                    <?= htmlspecialchars($game['game_name']) ?>
+                </figcaption>
+            </figure>
+        <?php endforeach; ?>
     </div>
 </section>
 
@@ -91,9 +95,9 @@ include __DIR__ . '/partials/header-terminé.php';
 
         <div class="info-text">
             <p>
-                Memory Game: Challenge your memory by flipping cards it's simple, fast, and addictive!<br>
-                Doctor Who: The Eternity Clock: Dive into the Doctor's universe and save time through thrilling puzzles.<br>
-                Connect Four: Face your friends in this timeless strategy classic. Align four tokens and win the match!
+                <?php foreach ($games as $game): ?>
+                    <?= htmlspecialchars($game['game_name']) ?>: <?= htmlspecialchars($game['description'] ?? '') ?><br>
+                <?php endforeach; ?>
             </p>
         </div>
 

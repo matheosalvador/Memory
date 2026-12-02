@@ -1,6 +1,7 @@
 <?php
 session_start();
 require('../../utils/helper.php');
+require_once '../../utils/games.php';
 require_once '../../utils/update_last_activity.php';
 ?>
 
@@ -116,6 +117,7 @@ require_once '../../utils/update_last_activity.php';
         &#9650; <!-- arrow up -->
     </button>
 
+    <?= getGameIdScript(getCurrentGame()) ?>
     <script src="<?= getBaseUrl(); ?>/assets/js/indexg.js"></script>
     <script src="<?= getBaseUrl(); ?>/assets/js/burger.js"></script>
     <?php include "../../partials/footer-terminé.php" ?>

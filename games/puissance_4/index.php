@@ -1,6 +1,7 @@
 <?php
 session_start();
 require('../../utils/helper.php');
+require_once '../../utils/games.php';
 require_once '../../utils/update_last_activity.php';
 ?>
 
@@ -77,6 +78,7 @@ require_once '../../utils/update_last_activity.php';
          data-warning="<?= getBaseUrl(); ?>/assets/audio/footer-contact-puissance4/warning.mp3"></div>
 </section>
 
+<?= getGameIdScript(getCurrentGame()) ?>
 <script src="<?= getBaseUrl(); ?>/assets/js/puissance4.js" defer></script>
 <script src="<?= getBaseUrl(); ?>/assets/js/burger.js" defer></script>
 

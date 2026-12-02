@@ -357,7 +357,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    game_id: 1,
+                    game_id: window.GAME_ID, // injecté par la page PHP (table game)
                     difficulty: currentDifficulty,
                     time: timeSec
                 })

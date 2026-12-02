@@ -145,7 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
     async function saveScore(winner) {
         const difficultyValue = DIFFICULTY_MAP[difficultySelect?.value || "easy"] || 1;
         const payload = {
-            game_id: 2,
+            game_id: window.GAME_ID, // injecté par la page PHP (table game)
             difficulty: difficultyValue,
             time: 0,
             data: { winner, turns: totalTurns }

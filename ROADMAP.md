@@ -9,13 +9,13 @@
 
 Objectif : ajouter un nouveau jeu sans toucher à 10 fichiers différents.
 
-- [ ] Liste des jeux tirée de la table `game` (nom, dossier, icône, description) au lieu de liens écrits en dur dans `index.php`
-- [ ] Ne plus écrire les `game_id` en dur dans le JS (1 = Memory, 2 = Puissance 4, 3 = Oie) : la page du jeu transmet son id
-- [ ] Une structure commune pour chaque jeu : `games/<nom_du_jeu>/index.php` + son CSS + son JS
-- [ ] Un même système de scores pour tous les jeux (`utils/fct-scores.php` + colonne `data` en JSON)
-- [ ] Page Scores avec un filtre par jeu qui s'adapte tout seul aux nouveaux jeux
-- [ ] Page « More games » : remplacer les liens d'exemple par de vrais jeux, créer `more_games.css`
-- [ ] Petit guide « Ajouter un jeu » dans le README
+- [x] Liste des jeux tirée de la table `game` (nom, dossier, icône, description) au lieu de liens écrits en dur dans `index.php`
+- [x] Ne plus écrire les `game_id` en dur dans le JS (1 = Memory, 2 = Puissance 4, 3 = Oie) : la page du jeu transmet son id
+- [x] Une structure commune pour chaque jeu : `games/<nom_du_jeu>/index.php` + son CSS + son JS
+- [x] Un même système de scores pour tous les jeux (`utils/fct-scores.php` + colonne `data` en JSON)
+- [x] Page Scores avec un filtre par jeu qui s'adapte tout seul aux nouveaux jeux
+- [x] Page « More games » : remplacer les liens d'exemple par de vrais jeux, créer `more_games.css`
+- [x] Petit guide « Ajouter un jeu » dans le README
 
 ## Étape 2 – Toutes les fonctionnalités actuelles qui marchent
 

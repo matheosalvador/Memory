@@ -5,12 +5,10 @@ ini_set('display_errors', 1);
 require_once '../../utils/helper.php'; 
 require_once '../../utils/update_last_activity.php';
 require_once '../../utils/fct-scores.php';
+require_once '../../utils/games.php';
 
-$pdo = getPDO();
-
-// Récupération de tous les jeux
-$gamesStmt = $pdo->query("SELECT id, game_name FROM game ORDER BY game_name ASC");
-$games = $gamesStmt->fetchAll(PDO::FETCH_ASSOC);
+// Liste des jeux (table game : actifs, dans l'ordre sort_order)
+$games = getGames();
 
 // Jeu sélectionné via GET (par défaut premier jeu)
 $selectedGameId = isset($_GET['game_id']) ? (int)$_GET['game_id'] : ($games[0]['id'] ?? 1);
