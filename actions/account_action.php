@@ -1,57 +1,80 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+/* ---------------------------------------------------------
+   MON COMPTE : changer l'email et/ou le mot de passe
+   - le mot de passe actuel est toujours demandé
+   - nouveau mot de passe vide = on garde l'ancien
+--------------------------------------------------------- */
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 require_once __DIR__ . '/../utils/database.php';
-require_once __DIR__ . '/../actions/userUpdate.php';
+require_once __DIR__ . '/userUpdate.php';
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
-    exit();
-}
-    // Initialization des Variables
-$errors = [];
-$success = "";
-$email = $_POST["email"];
-$password = password_hash($_POST["password"], PASSWORD_DEFAULT);
-$id = $_SESSION["user_id"];
-
-    // Validation email
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $errors[] = "Invalid email.";
+    header('Location: ../login.php');
+    exit;
 }
 
-if (checkEmailExists($email, $id)) {
-    $errors[] = "Email already in use.";
-}
-    
-    // Validation password
-if (!preg_match('/^(?=.*[A-Z])(?=.*\d)(?=.*[\W]).{8,}$/', $_POST["password"])) {
-    $errors[] = "The password must contain at least 8 characters, one uppercase letter, one number, and one special character.";
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: ../myAccount.php');
+    exit;
 }
 
-    //  Verification des erreurs avant de sauvegarder  
-if (empty($errors)) {
-    $result = updateUser($email, $password, $id);
-    if($result){
-        $success = "Save Done!";
+$id              = (int)$_SESSION['user_id'];
+$email           = trim($_POST['email'] ?? '');
+$currentPassword = $_POST['current_password'] ?? '';
+$newPassword     = $_POST['new_password'] ?? '';
+$confirmPassword = $_POST['confirm_password'] ?? '';
+$errors          = [];
+$success         = '';
 
-    } else {
-        $errors[] = "Save Failed!";
+// Mot de passe actuel
+if ($currentPassword === '' || !checkUserPassword($id, $currentPassword)) {
+    $errors[] = 'Current password is incorrect.';
+}
+
+// Email
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 256) {
+    $errors[] = 'Invalid email.';
+} elseif (checkEmailExists($email, $id)) {
+    $errors[] = 'Email already in use.';
+}
+
+// Nouveau mot de passe (facultatif)
+if ($newPassword !== '') {
+    if (!isStrongPassword($newPassword)) {
+        $errors[] = 'The new password must contain at least 8 characters, one uppercase letter, one number, and one special character.';
+    } elseif ($newPassword !== $confirmPassword) {
+        $errors[] = 'The two new passwords do not match.';
     }
 }
 
-else {
-    $errors[] = "Errors Detected!";
+if (!$errors) {
+    $passwordChanged = $newPassword !== '';
+    $stmt = getPDO()->prepare("SELECT email FROM main_user WHERE id = ?");
+    $stmt->execute([$id]);
+    $emailChanged    = $email !== $stmt->fetchColumn();
+
+    if (updateUser($id, $email, $passwordChanged ? $newPassword : null)) {
+        $_SESSION['email'] = $email;
+
+        if ($emailChanged && $passwordChanged) {
+            $success = 'Email and password updated!';
+        } elseif ($passwordChanged) {
+            $success = 'Password updated!';
+        } elseif ($emailChanged) {
+            $success = 'Email updated!';
+        } else {
+            $success = 'Nothing to change.';
+        }
+    } else {
+        $errors[] = 'Save failed, please try again.';
+    }
 }
 
-// Stockage des messages pour affichage
-$_SESSION['errors'] = $errors;
+// Messages affichés par myAccount.php
+$_SESSION['errors']  = $errors;
 $_SESSION['success'] = $success;
 
-// Redirection vers le formulaire
-header("Location: ../myAccount.php");
+header('Location: ../myAccount.php');
 exit;
-

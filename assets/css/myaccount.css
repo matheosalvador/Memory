@@ -45,6 +45,25 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Formulaire email / mot de passe : un champ par ligne */
+.account-fields {
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+.account-fields label {
+    margin-top: 6px;
+    font-weight: bold;
+}
+
+.account-fields small {
+    font-weight: normal;
+    opacity: 0.7;
+}
+
 .line-acc {
     border: none;
     height: 2px;

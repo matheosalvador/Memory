@@ -101,9 +101,16 @@ include 'partials/header-terminé.php';
                     <?php endif; ?>
             
             <form action="actions/account_action.php" method="post">
-                <div class="title-acc">
-                    <input class="input" name="email" type="email" value="<?= htmlspecialchars($user['email']); ?>" required>
-                    <input class="input" name="password" type="password" placeholder="Minimum 8 characters" required minlength="8">
+                <div class="title-acc account-fields">
+                    <label for="acc-email">Email</label>
+                    <input class="input" id="acc-email" name="email" type="email" value="<?= htmlspecialchars($user['email']); ?>" required maxlength="256" autocomplete="email">
+
+                    <label for="acc-new-password">New password <small>(leave empty to keep the current one)</small></label>
+                    <input class="input" id="acc-new-password" name="new_password" type="password" placeholder="Minimum 8 characters" minlength="8" autocomplete="new-password">
+                    <input class="input" name="confirm_password" type="password" placeholder="Confirm the new password" minlength="8" autocomplete="new-password">
+
+                    <label for="acc-current-password">Current password <small>(required to save)</small></label>
+                    <input class="input" id="acc-current-password" name="current_password" type="password" required autocomplete="current-password">
                 </div>
                 <div class="title-acc">
                     <button type="submit" class="button">
