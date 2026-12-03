@@ -45,6 +45,13 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Indication sous le bouton de la photo de profil */
+.picture-hint {
+    margin: 4px 0 0;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
 /* Formulaire email / mot de passe : un champ par ligne */
 .account-fields {
     flex-direction: column;

@@ -35,6 +35,13 @@ if (!$user) {
     echo "<p class='title-acc'>Utilisateur introuvable.</p>";
     exit();
 }
+
+// Photo de profil (image par défaut si le joueur n'en a pas encore)
+$defaultPicture = getBaseUrl() . '/assets/images/default-picture.png';
+$picturePath    = __DIR__ . '/userfiles/' . (int)$user['id'] . '/Account-Logo.png';
+$pictureUrl     = is_file($picturePath)
+    ? getBaseUrl() . '/userfiles/' . (int)$user['id'] . '/Account-Logo.png?v=' . filemtime($picturePath) // ?v= : nouvelle photo visible tout de suite
+    : $defaultPicture;
 ?>
 
 <!DOCTYPE html>
@@ -55,18 +62,19 @@ include 'partials/header-terminé.php';
     <div class="account-wrapper">
         <div class="account-box">
             <div class="flex-acc">
-                <img class="img" 
-                    src="userfiles/<?= $_SESSION['user_id']; ?>/Account-Logo.png" 
+                <img class="img"
+                    src="<?= htmlspecialchars($pictureUrl) ?>"
                     alt="profile-picture"
-                    onerror="this.src='userfiles/$id/default-picture.png'">
+                    onerror="this.onerror=null; this.src='<?= htmlspecialchars($defaultPicture) ?>'">
             </div>
             
             <form action="actions/profile_action.php" method="post" enctype="multipart/form-data">
                 <div class="title-acc">
-                    <input type="file" class="hidden-input" id="file" name="picture_change" 
-                        accept=".jpg,.jpeg,.png,.gif,.bmp,.tif,.tiff,.webp,.avif,.heif,.heic,.jxr,.raw,.cr2,.nef,.arw,.svg,.eps,.pdf,.ai,.apng,.ico,.psd,.xcf,.pcx" >
+                    <input type="file" class="hidden-input" id="file" name="picture_change" required
+                        accept="image/png,image/jpeg,image/gif,image/webp">
                     <label for="file" class="button">Uploader un fichier</label>
                 </div>
+                <p class="title-acc picture-hint">PNG, JPG, GIF or WebP · 2 MB max</p>
                 <div class="title-acc">
                     <button type="submit" class="button">
                         <span id="txt-button">Save changes</span>

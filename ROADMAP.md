@@ -23,7 +23,7 @@ Objectif : ajouter un nouveau jeu sans toucher à 10 fichiers différents.
 - [x] **Contact** : vraiment envoyer le message (`utils/send_contact.php` est incomplet et pas utilisé) → enregistré dans la table `contact_message`
 - [x] **Records** : mettre à jour les tables `records` / `record_history` quand un record est battu (l'accueil affiche toujours 120 s)
 - [x] **Mon compte** : pouvoir changer l'email sans être obligé de changer le mot de passe
-- [ ] **Photo de profil** : vérifier la taille (2 Mo) et le type (images seulement), supprimer le dossier `userfiles/$id`
+- [x] **Photo de profil** : vérifier la taille (2 Mo) et le type (images seulement), supprimer le dossier `userfiles/$id`
 - [ ] **Connexion Google** : la brancher ou retirer le bouton
 - [ ] **Base de données** : un script SQL propre qui crée tout d'un coup (sans la pile d'`ALTER`), avec des comptes de test qui peuvent se connecter (mots de passe hashés)
 - [x] Lien « More games » cassé et page qui plantait
