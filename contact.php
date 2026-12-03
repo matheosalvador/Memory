@@ -2,19 +2,41 @@
 session_start();
 require('utils/helper.php');
 require_once 'utils/update_last_activity.php';
+require_once 'utils/contact.php';
 
-$error = "";
-$success = "";
+$userId  = isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : null;
+$errors  = [];
+$success = isset($_GET['sent']);
+$form    = [
+    'first_name' => '',
+    'last_name'  => '',
+    'email'      => $userId ? getUserEmail($userId) : '', // pré-rempli si connecté
+    'message'    => '',
+];
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $form = getContactInput($_POST);
 
-    // valid example
-    if (empty($_POST["email"])) {
-        $error = "Email required";
-    } else {
-        $success = "Message sent!";
+    // Champ piège invisible : seul un robot le remplit, on fait comme si tout allait bien
+    if (!empty($_POST['website'])) {
+        header('Location: contact.php?sent=1#followc');
+        exit;
+    }
+
+    $errors = validateContact($form);
+
+    if (!$errors && !saveContactMessage($form, $userId)) {
+        $errors[] = 'Your message could not be sent, please try again later.';
+    }
+
+    if (!$errors) {
+        // Redirection : actualiser la page ne renvoie pas le message
+        header('Location: contact.php?sent=1#followc');
+        exit;
     }
 }
 
+$e = fn(string $field): string => htmlspecialchars($form[$field]);
 ?>
 
 <!DOCTYPE html>
@@ -75,10 +97,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <h1 id="followc" data-audio="assets/audio/footer-contact-puissance4/nouscontacter.mp3">Contact us!</h1>
 
 
-        <?php if ($error): ?>
-            <p class="error"><?= htmlspecialchars($error) ?></p>
+        <?php if ($errors): ?>
+            <?php foreach ($errors as $error): ?>
+                <p class="error"><?= htmlspecialchars($error) ?></p>
+            <?php endforeach; ?>
         <?php elseif ($success): ?>
-            <p class="success"><?= htmlspecialchars($success) ?></p>
+            <p class="success">Message sent! We will get back to you soon.</p>
         <?php endif; ?>
 
 
@@ -88,28 +112,34 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <br />
             <div class="tabl">
                 <div><span class="whitee">Your first name:</span><br />
-                    <input class="inputbox1" type="text" name="first_name" maxlength="25"/>
+                    <input class="inputbox1" type="text" name="first_name" maxlength="25" required value="<?= $e('first_name') ?>"/>
                 </div>
                 <div><span class="whitee">Your last name:</span><br/>
-                    <input class="inputbox1" type="text" name="last_name" maxlength="25"/>
+                    <input class="inputbox1" type="text" name="last_name" maxlength="25" required value="<?= $e('last_name') ?>"/>
                 </div>
             </div>
             <br />
             <div class="tablz">
                 <div><span class="whitee">Your email:</span><br />
-                    <input class="inputbox2" type="email" name="email" maxlength="50" />
+                    <input class="inputbox2" type="email" name="email" maxlength="255" required value="<?= $e('email') ?>"/>
                 </div>
             </div>
             <br />
             <div class="tablz">
                 <div><span class="whitee">Your message:</span><br />
-                    <textarea class="inputbox3" type="message" name="message" maxlength="500" ></textarea>
+                    <textarea class="inputbox3" name="message" minlength="10" maxlength="500" required><?= $e('message') ?></textarea>
                 </div>
             </div>
             <br />
             <div class="tablzz">
-                <input class="verify" type="submit" name="submit" />
+                <input class="verify" type="submit" name="submit" value="Send" />
             </div>
+
+            <!-- Champ piège anti-robots (caché aux humains) -->
+            <div style="position:absolute; left:-9999px;" aria-hidden="true">
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
+        </form>
         <script src="<?= getBaseUrl(); ?>/assets/js/burger.js"></script>
 
         <?php include 'partials\footer-terminé.php' ?>

@@ -20,7 +20,7 @@ Objectif : ajouter un nouveau jeu sans toucher à 10 fichiers différents.
 ## Étape 2 – Toutes les fonctionnalités actuelles qui marchent
 
 - [x] **Tchat** : un tchat par jeu (aujourd'hui tout est bloqué sur `game_id = 1`), vérifier l'envoi et l'affichage
-- [ ] **Contact** : vraiment envoyer le message (`utils/send_contact.php` est incomplet et pas utilisé)
+- [x] **Contact** : vraiment envoyer le message (`utils/send_contact.php` est incomplet et pas utilisé) → enregistré dans la table `contact_message`
 - [ ] **Records** : mettre à jour les tables `records` / `record_history` quand un record est battu (l'accueil affiche toujours 120 s)
 - [ ] **Mon compte** : pouvoir changer l'email sans être obligé de changer le mot de passe
 - [ ] **Photo de profil** : vérifier la taille (2 Mo) et le type (images seulement), supprimer le dossier `userfiles/$id`
