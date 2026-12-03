@@ -4,4 +4,3 @@
 *.log
 *.tmp
 utils/config.php
-utils/database.php

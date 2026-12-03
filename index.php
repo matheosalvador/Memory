@@ -52,7 +52,7 @@ include __DIR__ . '/partials/header.php';
         <!-- BOUTON START QUI OUVRE LE MENU -->
         <a href="#" id="openGameMenu" class="button">Start !</a>
     </div>
-    <img src="assets/images/Image-dilustration.png" alt="Image d'illustration">
+    <img src="assets/images/Image-dilustration.png" alt="Illustration">
 </section>
 
 <!-- MENU DES JEUX  -->
@@ -151,21 +151,21 @@ include __DIR__ . '/partials/header.php';
 
             <figure>
                 <a href="https://31.media.tumblr.com/ee77592e071b02c0d7c4f13c716cb196/tumblr_mv2b7jklvs1qeafupo1_500.gif">
-                    <img src="assets/images/member1.png" alt="Photo de Member #1">
+                    <img src="assets/images/member1.png" alt="Member #1 photo">
                 </a>
                 <figcaption data-audio="assets/audio/accueil/francaist.mp3">Member #1</figcaption>
             </figure>
 
             <figure>
                 <a href="https://paypal.me/LucasVeysset">
-                    <img src="assets/images/member2.png" alt="Photo de Member #2">
+                    <img src="assets/images/member2.png" alt="Member #2 photo">
                 </a>
                 <figcaption data-audio="assets/audio/accueil/francais.mp3">Member #2</figcaption>
             </figure>
 
             <figure>
                 <a href="https://tenor.com/view/cummins-gif-12535975135255283466">
-                    <img src="assets/images/member3.png" alt="Photo de Member #3">
+                    <img src="assets/images/member3.png" alt="Member #3 photo">
                 </a>
                 <figcaption data-audio="assets/audio/accueil/chinois.mp3">Member #3</figcaption>
             </figure>

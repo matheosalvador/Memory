@@ -36,7 +36,7 @@ Objectif : ajouter un nouveau jeu sans toucher à 10 fichiers différents.
 - [x] Protection CSRF sur les formulaires
 - [x] Chemins avec `/` partout (pas de `\`), noms de fichiers sans accents (`header-terminé.php`…)
 - [x] Une seule langue sur le site (aujourd'hui mélange français / anglais) et `lang` correct dans le HTML
-- [ ] README complet : installation MAMP, import de la base, configuration de `config.php`
+- [x] README complet : installation MAMP, import de la base, configuration de `config.php`
 
 ## Étape 4 – Revoir le style et les sons
 
