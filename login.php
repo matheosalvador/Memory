@@ -1,5 +1,5 @@
-<!-- Helper add into this page  -->
-<?php require('utils/helper.php');
+<?php
+require('utils/helper.php');
 session_start();
 
 // Récupération des messages de session

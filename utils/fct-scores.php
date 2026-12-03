@@ -1,4 +1,5 @@
-<?php 
+<?php
+require_once __DIR__ . '/env.php'; // affichage des erreurs (dev / prod)
 require_once 'database.php';
 require_once 'records.php';
 $pdo = getPDO();

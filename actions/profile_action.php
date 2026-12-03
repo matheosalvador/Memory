@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../utils/env.php'; // affichage des erreurs (dev / prod)
 /* ---------------------------------------------------------
    PHOTO DE PROFIL
    - 2 Mo maximum, PNG / JPG / GIF / WebP seulement

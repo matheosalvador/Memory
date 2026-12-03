@@ -1,5 +1,7 @@
-<!-- Sert à trouver l'URL de base-->
 <?php
+require_once __DIR__ . '/env.php'; // affichage des erreurs (dev / prod)
+
+// Sert à trouver l'URL de base du site
 
 function getBaseUrl(): string
 {

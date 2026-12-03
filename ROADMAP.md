@@ -32,7 +32,7 @@ Objectif : ajouter un nouveau jeu sans toucher à 10 fichiers différents.
 ## Étape 3 – Peaufiner les détails
 
 - [x] Supprimer ou remplir les fichiers vides (`disconnect.php`, `common.php`, `security.php`, `validators.php`, `utils/userConnexion.php`, `setup_game.php`)
-- [ ] Cacher les erreurs PHP à l'écran (`display_errors`) en dehors du développement
+- [x] Cacher les erreurs PHP à l'écran (`display_errors`) en dehors du développement → `APP_ENV` dans `config.php`, réglé dans `utils/env.php`
 - [ ] Protection CSRF sur les formulaires
 - [ ] Chemins avec `/` partout (pas de `\`), noms de fichiers sans accents (`header-terminé.php`…)
 - [ ] Une seule langue sur le site (aujourd'hui mélange français / anglais) et `lang` correct dans le HTML

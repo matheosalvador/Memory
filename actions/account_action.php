@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../utils/env.php'; // affichage des erreurs (dev / prod)
 /* ---------------------------------------------------------
    MON COMPTE : changer l'email et/ou le mot de passe
    - le mot de passe actuel est toujours demandé

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../utils/env.php'; // affichage des erreurs (dev / prod)
 /* ---------------------------------------------------------
    TCHAT PAR JEU
    GET  chat.php?action=load&game_id=2   → messages des dernières 24 h
