@@ -12,9 +12,9 @@ $currentGame = getCurrentGame();
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="<?= getBaseUrl(); ?>\assets\css\indexgames.css">
+    <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/indexgames.css">
     <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/chat.css">
-    <link rel="stylesheet" href="<?= getBaseUrl(); ?>\assets\css\main.css">
+    <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/main.css">
     <link rel="icon" type="image/png" href="<?= getBaseUrl(); ?>/assets/images/favicon.ico">
     <title>Games</title>
 </head>
@@ -22,7 +22,7 @@ $currentGame = getCurrentGame();
     <body>  
 
         <?php 
-        include "../../partials/header-terminé.php";
+        include "../../partials/header.php";
         ?>
 
         <div id="endgame-popup" class="popup">
@@ -62,7 +62,7 @@ $currentGame = getCurrentGame();
                 <div class="control">
                     <label for="themes">THEMES</label>
                     <select id="themes">
-                        <option id="theme1" value="Hollow_knight">Hollow Knight</option>
+                        <option id="theme1" value="Hollow_Knight">Hollow Knight</option>
                         <option id="theme2" value="Minecraft">Minecraft</option>
                         <option id="theme3" value="The_Legend_Of_Zelda">The Legend Of Zelda</option>
                     </select>
@@ -113,7 +113,7 @@ $currentGame = getCurrentGame();
     <?php include __DIR__ . '/../../partials/chat.php'; ?>
     <script src="<?= getBaseUrl(); ?>/assets/js/indexg.js"></script>
     <script src="<?= getBaseUrl(); ?>/assets/js/burger.js"></script>
-    <?php include "../../partials/footer-terminé.php" ?>
+    <?php include "../../partials/footer.php" ?>
 
 
     <!-- debut konami -->

@@ -1,3 +1,7 @@
+<?php
+// Page en cours (lien actif du menu), si la page ne l'a pas déjà défini
+$currentPage = $currentPage ?? basename($_SERVER['PHP_SELF']);
+?>
 <header class="main-header">
     <a href="<?= getBaseUrl(); ?>/index.php">
         <img src="<?= getBaseUrl(); ?>/assets/images/logo_memory.png" alt="logo" class="logohead">

@@ -27,21 +27,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // bg music
     const bgMusics = {
-        "Hollow_knight": new Audio("../../assets/audio/themes/HK/Fond.mp3"),
+        "Hollow_Knight": new Audio("../../assets/audio/themes/HK/Fond.mp3"),
         "Minecraft": new Audio("../../assets/audio/themes/Minecraft/Fond.mp3"),
         "The_Legend_Of_Zelda": new Audio("../../assets/audio/themes/TLOZ/Fond.mp3")
     };
 
     // sfx carte match
     const matchSFX = {
-        "Hollow_knight": new Audio("../../assets/audio/themes/HK/Matched.mp3"),
+        "Hollow_Knight": new Audio("../../assets/audio/themes/HK/Matched.mp3"),
         "Minecraft": new Audio("../../assets/audio/themes/Minecraft/Matched.mp3"),
         "The_Legend_Of_Zelda": new Audio("../../assets/audio/themes/TLOZ/Matched.mp3")
     };
 
     // sfx win
     const winSFX = {
-        "Hollow_knight": new Audio("../../assets/audio/themes/HK/Fin.mp3"),
+        "Hollow_Knight": new Audio("../../assets/audio/themes/HK/Fin.mp3"),
         "Minecraft": new Audio("../../assets/audio/themes/Minecraft/Fin.mp3"),
         "The_Legend_Of_Zelda": new Audio("../../assets/audio/themes/TLOZ/Fin.mp3")
     };
@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }[size];
 
         // fetch dossier avec directory listing
-        const response = await fetch(`../../assets/images/thèmes/${theme}/`);
+        const response = await fetch(`../../assets/images/themes/${theme}/`);
         const text = await response.text();
 
         const files = [...text.matchAll(/href="([^"]+\.(png|jpg|jpeg|gif))"/gi)]
@@ -133,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <img src="../../assets/images/back_card/${theme}/back_card.jpg" alt="dos de carte">
                     </div>
                     <div class="card-back">
-                        <img src="../../assets/images/thèmes/${theme}/${img}" alt="carte">
+                        <img src="../../assets/images/themes/${theme}/${img}" alt="carte">
                     </div>
                 </div>
             </div>

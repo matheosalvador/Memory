@@ -22,7 +22,7 @@ $currentGame = getCurrentGame();
 
 <body class="config-page">
 
-<?php include "../../partials/header-terminé.php"; ?>
+<?php include "../../partials/header.php"; ?>
 
 <div class="config-container">
     <h1>⚙ Configuration du Jeu de l'Oie</h1>

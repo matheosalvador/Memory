@@ -34,7 +34,7 @@ if ($isAjax) {
 
 <?php 
 $currentPage = basename($_SERVER['PHP_SELF']);
-if (!$isAjax) include __DIR__ . '/../../partials/header-terminé.php'; 
+if (!$isAjax) include __DIR__ . '/../../partials/header.php'; 
 ?>
 
 <p class="startg">Scores</p>
@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 
 <script src="<?= getBaseUrl(); ?>/assets/js/burger.js"></script>
-<?php include "../../partials/footer-terminé.php"; ?>
+<?php include "../../partials/footer.php"; ?>
 <?php endif; ?>
 
 </body>

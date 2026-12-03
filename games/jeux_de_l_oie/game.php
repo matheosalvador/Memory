@@ -34,7 +34,7 @@ for ($i = 0; $i < $players; $i++) {
 
 <body class="game-page">
 
-<?php include "../../partials/header-terminé.php"; ?>
+<?php include "../../partials/header.php"; ?>
 
 <div class="game-container">
 

@@ -21,7 +21,7 @@ $currentGame = getCurrentGame();
 
 <body>
 
-<?php include "../../partials/header-terminé.php"; ?>
+<?php include "../../partials/header.php"; ?>
 
 <!-- POPUP VICTOIRE -->
 <div id="win-popup" class="popup hidden" role="dialog" aria-modal="true">
@@ -86,7 +86,7 @@ $currentGame = getCurrentGame();
 <script src="<?= getBaseUrl(); ?>/assets/js/puissance4.js" defer></script>
 <script src="<?= getBaseUrl(); ?>/assets/js/burger.js" defer></script>
 
-<?php include "../../partials/footer-terminé.php"; ?>
+<?php include "../../partials/footer.php"; ?>
 <audio id="bgMusic" loop volume="0.6"></audio>
 </body>
 </html>

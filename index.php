@@ -40,7 +40,7 @@ $games = getGames();
 
 <?php
 $currentPage = basename($_SERVER['PHP_SELF']);
-include __DIR__ . '/partials/header-terminé.php'; 
+include __DIR__ . '/partials/header.php'; 
 ?>
 
 <section class="main">
@@ -279,6 +279,6 @@ menu.addEventListener("click", (e) => {
 
 <script src="<?= getBaseUrl(); ?>/assets/js/burger.js"></script>
 
-<?php include 'partials/footer-terminé.php'; ?>
+<?php include 'partials/footer.php'; ?>
 </body>
 </html>

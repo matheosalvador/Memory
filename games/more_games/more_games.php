@@ -20,7 +20,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 </head>
 <body class="more-games-page">
 
-<?php include __DIR__ . '/../../partials/header-terminé.php'; ?>
+<?php include __DIR__ . '/../../partials/header.php'; ?>
 
 <main class="more-games-container">
     <h1>🎮 All our games</h1>
@@ -45,6 +45,6 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 </main>
 
 <script src="<?= getBaseUrl(); ?>/assets/js/burger.js"></script>
-<?php include __DIR__ . '/../../partials/footer-terminé.php'; ?>
+<?php include __DIR__ . '/../../partials/footer.php'; ?>
 </body>
 </html>

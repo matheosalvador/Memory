@@ -48,22 +48,22 @@ $e = fn(string $field): string => htmlspecialchars($form[$field]);
 <html lang="en"> <!-- language define to english-->
     <head>
         <meta charset="utf-8"> <!-- every character set here-->
-        <link rel="stylesheet" href="<?= getBaseUrl(); ?>\assets\css\contact-scores.css">
-        <link rel="stylesheet" href="<?= getBaseUrl(); ?>\assets\css\main.css">
+        <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/contact-scores.css">
+        <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/main.css">
         <link rel="icon" type="image/png" href="<?= getBaseUrl(); ?>/assets/images/favicon.ico">
         <title>Contact us</title>
     </head>
 
     <?php
     $currentPage = basename($_SERVER['PHP_SELF']);
-    include __DIR__ . '/partials/header-terminé.php'; ?>
+    include __DIR__ . '/partials/header.php'; ?>
 
 
     <body>
         <section class="titlesec">
             <span id="titlef">Our geographical locations and our headquarters</span>
             <span id="titlec">Our main location is currently in France.</span>
-            <p id="titled"><img src="assets\images\perfect_map.png" alt="logo"></p>
+            <p id="titled"><img src="assets/images/perfect_map.png" alt="logo"></p>
         </section>
 
         <div class="contactb">
@@ -72,10 +72,10 @@ $e = fn(string $field): string => htmlspecialchars($form[$field]);
             <div class="contacts">
                 <span class="bodyh">Follow us:</span>
                     <div class="socials">
-                        <a href="https://www.facebook.com/profile.php?id=61581419054379"><img src="assets\images\facebook_logo.png" alt="Facebook" class="linka"></a>
-                        <a href="https://x.com/MemoryContact"><img src="assets\images\twitter_logo.png" alt="Twitter" class="linka"></a>
-                        <a href="https://www.instagram.com/contact.memory.games/"><img src="assets\images\instagram_logo.png" alt="Instagram" class="linka"></a>
-                        <a href="https://www.linkedin.com/in/memory-games-168488388/"><img src="assets\images\linkedin_logo.png" alt="linkdin" class="linka"></a>
+                        <a href="https://www.facebook.com/profile.php?id=61581419054379"><img src="assets/images/facebook_logo.png" alt="Facebook" class="linka"></a>
+                        <a href="https://x.com/MemoryContact"><img src="assets/images/twitter_logo.png" alt="Twitter" class="linka"></a>
+                        <a href="https://www.instagram.com/contact.memory.games/"><img src="assets/images/instagram_logo.png" alt="Instagram" class="linka"></a>
+                        <a href="https://www.linkedin.com/in/memory-games-168488388/"><img src="assets/images/linkedin_logo.png" alt="linkdin" class="linka"></a>
                     </div>
                 </div>
 
@@ -83,7 +83,7 @@ $e = fn(string $field): string => htmlspecialchars($form[$field]);
 
                 
                 <div class="contactst">
-                    <img class="logotel" src="assets\images\tel_logo.png" alt="tel_logo">
+                    <img class="logotel" src="assets/images/tel_logo.png" alt="tel_logo">
                     <span class="bodyh">+33 6 01 02 03 04</span>
                 </div>
 
@@ -91,7 +91,7 @@ $e = fn(string $field): string => htmlspecialchars($form[$field]);
 
                 <!-- Adresse -->
                 <div class="contactst">
-                    <img class="logotel"src="assets\images\position_logo.png" alt="position_logo">
+                    <img class="logotel"src="assets/images/position_logo.png" alt="position_logo">
                     <span class="bodyh">23 street of Paris<br>75002 Paris</span>
                 </div>
             </div>  
@@ -148,7 +148,7 @@ $e = fn(string $field): string => htmlspecialchars($form[$field]);
         </form>
         <script src="<?= getBaseUrl(); ?>/assets/js/burger.js"></script>
 
-        <?php include 'partials\footer-terminé.php' ?>
+        <?php include 'partials/footer.php' ?>
         <script>
         document.addEventListener("DOMContentLoaded", () => {
             document.querySelectorAll("[data-audio]").forEach(item => {

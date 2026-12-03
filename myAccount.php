@@ -53,7 +53,7 @@ $pictureUrl     = is_file($picturePath)
 
 <?php
 $currentPage = basename($_SERVER['PHP_SELF']);
-include 'partials/header-terminé.php';
+include 'partials/header.php';
 ?>
 <body>
     <div class="account-wrapper">
@@ -125,11 +125,11 @@ include 'partials/header-terminé.php';
                     </button>
                 </div>
             </form>
-            <a href="actions\logout_action.php">Disconnect</a>
+            <a href="actions/logout_action.php">Disconnect</a>
         </div>
     </div>
     <script src="<?= getBaseUrl(); ?>/assets/js/burger.js"></script>
-    <?php include 'partials/footer-terminé.php'; ?>
+    <?php include 'partials/footer.php'; ?>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     // Sélectionne tous les éléments qui possèdent l'attribut data-audio
