@@ -5,6 +5,9 @@ error_reporting(E_ALL);
 
 session_start();
 require_once __DIR__ . '/../../utils/helper.php';
+require_once __DIR__ . '/../../utils/games.php';
+
+$currentGame = getCurrentGame();
 ?>
 
 <!DOCTYPE html>
@@ -17,6 +20,7 @@ require_once __DIR__ . '/../../utils/helper.php';
     <!-- Feuilles de style -->
     <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/main.css">
     <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/style.css">
+    <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/chat.css">
     <link rel="icon" type="image/png" href="<?= getBaseUrl(); ?>/assets/images/favicon.ico">
 </head>
 
@@ -83,6 +87,9 @@ require_once __DIR__ . '/../../utils/helper.php';
         renderPlayerFields(e.target.value);
     });
 </script>
+
+<?= getGameIdScript($currentGame) ?>
+<?php include __DIR__ . '/../../partials/chat.php'; ?>
 
 </body>
 </html>

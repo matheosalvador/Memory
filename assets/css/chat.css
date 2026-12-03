@@ -1,0 +1,155 @@
+/* =========================================================
+   TCHAT PAR JEU (partials/chat.php + assets/js/chat.js)
+   ========================================================= */
+
+.chatbox {
+  position: fixed;
+  top: 50%;
+  right: -400px;
+  transform: translateY(-50%);
+  width: 400px;
+  max-width: calc(100vw - 40px);
+  height: 400px;
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(6px);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+  overflow: hidden;
+  transition: right 0.45s cubic-bezier(.2, .9, .2, 1), opacity 0.35s ease;
+  opacity: 0;
+  pointer-events: none;
+  font-family: inherit;
+  color: #222;
+  text-align: left;
+}
+
+.chatbox.visible {
+  right: 20px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Header */
+.chatbox .chat-header {
+  background-color: #f44336;
+  color: #fff;
+  padding: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Body */
+.chatbox .chat-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.chatbox .chat-login {
+  justify-content: center;
+  text-align: center;
+}
+
+.chatbox .chat-login a {
+  color: #e0281b;
+  font-weight: bold;
+}
+
+/* Input */
+.chatbox .chat-input {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 10px;
+  border-top: 1px solid #ccc;
+  background-color: #fff;
+}
+
+.chatbox .chat-input input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* Messages */
+.chatbox .message {
+  display: flex;
+  flex-direction: column;
+  max-width: 80%;
+}
+
+.chatbox .message.left {
+  align-self: flex-start;
+}
+
+.chatbox .message.right {
+  align-self: flex-end;
+}
+
+.chatbox .bubble {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 10px;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.chatbox .message.right .bubble {
+  background-color: red;
+  color: white;
+  text-align: right;
+}
+
+.chatbox .message.left .bubble {
+  background-color: #ccc;
+}
+
+.chatbox .sender {
+  font-size: 12px;
+  font-weight: bold;
+  color: #b63a3a;
+  margin-bottom: 2px;
+  align-self: flex-end;
+}
+
+.chatbox .time {
+  font-size: 10px;
+  color: #777;
+  margin-top: 2px;
+  align-self: flex-end;
+}
+
+.chatbox .chat-gif {
+  max-width: 200px;
+  max-height: 200px;
+  border-radius: 10px;
+  display: block;
+}
+
+/* Bouton d'ouverture */
+#chat-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background-color: #e0281b;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 10000;
+  transition: transform 0.2s ease, background 0.2s;
+}
+
+#chat-toggle:hover {
+  transform: scale(1.1);
+}

@@ -11,11 +11,13 @@ La liste des jeux vient de la table `game`. Le menu de l'accueil, la section « 
    ```php
    require_once '../../utils/games.php';
    ```
-   puis, juste avant le script du jeu :
+   puis `$currentGame = getCurrentGame();`, et juste avant le script du jeu :
    ```php
-   <?= getGameIdScript(getCurrentGame()) ?>
+   <?= getGameIdScript($currentGame) ?>
+   <?php include __DIR__ . '/../../partials/chat.php'; ?>
    <script src="<?= getBaseUrl(); ?>/assets/js/mon_jeu.js"></script>
    ```
+   Le tchat du jeu a besoin de `assets/css/chat.css` dans le `<head>`.
 3. **Enregistrer un score** depuis le JS :
    ```js
    fetch('../../utils/fct-scores.php', {

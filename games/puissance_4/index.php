@@ -3,6 +3,8 @@ session_start();
 require('../../utils/helper.php');
 require_once '../../utils/games.php';
 require_once '../../utils/update_last_activity.php';
+
+$currentGame = getCurrentGame();
 ?>
 
 <!DOCTYPE HTML>
@@ -11,6 +13,7 @@ require_once '../../utils/update_last_activity.php';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/puissance4.css">
+    <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/chat.css">
     <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/main.css">
     <link rel="icon" type="image/png" href="<?= getBaseUrl(); ?>/assets/images/favicon.ico">
     <title>Puissance 4</title>
@@ -78,7 +81,8 @@ require_once '../../utils/update_last_activity.php';
          data-warning="<?= getBaseUrl(); ?>/assets/audio/footer-contact-puissance4/warning.mp3"></div>
 </section>
 
-<?= getGameIdScript(getCurrentGame()) ?>
+<?= getGameIdScript($currentGame) ?>
+<?php include __DIR__ . '/../../partials/chat.php'; ?>
 <script src="<?= getBaseUrl(); ?>/assets/js/puissance4.js" defer></script>
 <script src="<?= getBaseUrl(); ?>/assets/js/burger.js" defer></script>
 

@@ -1,67 +1,78 @@
 <?php
-require_once __DIR__ . '/../utils/database.php';
+/* ---------------------------------------------------------
+   TCHAT PAR JEU
+   GET  chat.php?action=load&game_id=2   → messages des dernières 24 h
+   POST chat.php?action=send             → champs game_id + message
+   Réponses en JSON.
+--------------------------------------------------------- */
 session_start();
+require_once __DIR__ . '/../utils/database.php';
 
-$pdo = getPDO();
+header('Content-Type: application/json; charset=utf-8');
 
-$action = $_GET['action'] ?? null;
-$userId = $_SESSION['user_id'] ?? null;
+const CHAT_MIN_LENGTH = 3;
+const CHAT_MAX_LENGTH = 500;
 
-if (!$userId) {
-    echo json_encode(['error' => 'User not logged in']);
+function chatReply(array $data, int $httpCode = 200): void {
+    http_response_code($httpCode);
+    echo json_encode($data);
     exit;
 }
 
-$gameId = 1;
+$userId = $_SESSION['user_id'] ?? null;
+if (!$userId) {
+    chatReply(['status' => 'error', 'message' => 'User not logged in'], 401);
+}
 
-// LOAD messages
-if ($action === "load") {
+$pdo    = getPDO();
+$action = $_GET['action'] ?? null;
+$gameId = (int)($_POST['game_id'] ?? $_GET['game_id'] ?? 0);
 
-    $sql = "
-        SELECT 
-            m.id,
-            m.message,
-            m.user_id,
-            m.created_at,
-            u.pseudo
+// Le jeu doit exister et être actif
+$stmt = $pdo->prepare("SELECT id FROM game WHERE id = ? AND is_active = 1");
+$stmt->execute([$gameId]);
+if (!$stmt->fetch()) {
+    chatReply(['status' => 'error', 'message' => 'Unknown game'], 400);
+}
+
+// LOAD : messages du jeu, dernières 24 h
+if ($action === 'load') {
+    $stmt = $pdo->prepare("
+        SELECT m.id, m.message, m.user_id, m.created_at, u.pseudo
         FROM message m
         JOIN main_user u ON u.id = m.user_id
         WHERE m.game_id = ?
-        AND m.created_at >= NOW() - INTERVAL 24 HOUR
+          AND m.created_at >= NOW() - INTERVAL 24 HOUR
         ORDER BY m.created_at ASC
-    ";
-
-    $stmt = $pdo->prepare($sql);
+    ");
     $stmt->execute([$gameId]);
-
-    echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
-    exit;
+    chatReply(['status' => 'OK', 'messages' => $stmt->fetchAll()]);
 }
 
-
-// SEND message
-if ($action === "send") {
-
-    if (!isset($_POST['message']) || trim($_POST['message']) === "") {
-        echo json_encode(['status' => 'empty']);
-        exit;
+// SEND : nouveau message
+if ($action === 'send') {
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        chatReply(['status' => 'error', 'message' => 'POST required'], 405);
     }
 
-    $msg = trim($_POST['message']);
+    $msg    = trim($_POST['message'] ?? '');
+    $length = mb_strlen($msg);
 
-    $sql = "INSERT INTO message (game_id, user_id, message) VALUES (?, ?, ?)";
-    $stmt = $pdo->prepare($sql);
-
-    if ($stmt->execute([$gameId, $userId, $msg])) {
-        echo json_encode(['status' => 'OK']);
-    } else {
-        echo json_encode([
-            'status' => 'error',
-            'info' => $stmt->errorInfo()[2]
-        ]);
+    if ($length < CHAT_MIN_LENGTH || $length > CHAT_MAX_LENGTH) {
+        chatReply([
+            'status'  => 'error',
+            'message' => 'Message must be between ' . CHAT_MIN_LENGTH . ' and ' . CHAT_MAX_LENGTH . ' characters'
+        ], 400);
     }
-    exit;
+
+    try {
+        $stmt = $pdo->prepare("INSERT INTO message (game_id, user_id, message) VALUES (?, ?, ?)");
+        $stmt->execute([$gameId, $userId, $msg]);
+        chatReply(['status' => 'OK']);
+    } catch (PDOException $e) {
+        error_log('Chat error: ' . $e->getMessage());
+        chatReply(['status' => 'error', 'message' => 'Database error'], 500);
+    }
 }
 
-echo json_encode(['success' => 'No action']);
-//Message_privée 
+chatReply(['status' => 'error', 'message' => 'Unknown action'], 400);

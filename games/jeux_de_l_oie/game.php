@@ -7,6 +7,8 @@ session_start();
 require_once __DIR__ . '/../../utils/helper.php';
 require_once __DIR__ . '/../../utils/games.php';
 
+$currentGame = getCurrentGame();
+
 // --- Récupération des paramètres POST ---
 $players = isset($_POST['playerCount']) ? intval($_POST['playerCount']) : 2;
 $mode = isset($_POST['mode']) && $_POST['mode'] === "pvai" ? "pvai" : "pvp";
@@ -30,6 +32,7 @@ for ($i = 0; $i < $players; $i++) {
     <title>Jeu de l'Oie - Partie</title>
     <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/main.css">
     <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/style.css">
+    <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/chat.css">
     <link rel="icon" type="image/png" href="<?= getBaseUrl(); ?>/assets/images/favicon.ico">
 </head>
 
@@ -66,7 +69,8 @@ for ($i = 0; $i < $players; $i++) {
     window.PLAYER_NAMES = <?= json_encode($playerNames, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
 </script>
 
-<?= getGameIdScript(getCurrentGame()) ?>
+<?= getGameIdScript($currentGame) ?>
+<?php include __DIR__ . '/../../partials/chat.php'; ?>
 <script src="<?= getBaseUrl(); ?>/assets/js/game.js"></script>
 
 </body>
