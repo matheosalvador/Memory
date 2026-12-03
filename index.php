@@ -4,6 +4,7 @@ session_start();
 require_once __DIR__ . '/utils/fonction_index_a.php';
 require_once __DIR__ . '/utils/helper.php';
 require_once __DIR__ . '/utils/games.php';
+require_once __DIR__ . '/utils/records.php';
 require_once __DIR__ . '/utils/update_last_activity.php';
 
 // Définir des valeurs par défaut pour éviter les erreurs.
@@ -11,15 +12,14 @@ $gamesPlayed = getGamesPlayed();
 $playersOnline = getPlayersOnline();
 $totalPlayers = getTotalPlayers();
 
-$recordData = getRecordByDifficulty('1');
-$recordTime = $recordData['record_time'] ?? 0;
-$recordPseudo = $recordData['pseudo'] ?? "N/A";
-$recordsBeatenToday = getRecordsBeatenToday('1');
+// Record affiché : Memory, difficulté facile
+$memoryGame  = getGameBySlug('memory');
+$record      = $memoryGame ? getRecord((int)$memoryGame['id'], '1') : null;
+$recordTimeFormatted = $record ? formatRecordTime((int)$record['record_time']) : '--m--';
+$recordLabel = 'Memory record (easy)' . (!empty($record['pseudo']) ? ' · ' . $record['pseudo'] : '');
 
-// Formater le record time en mm:ss
-$minutes = floor($recordTime / 60);
-$seconds = $recordTime % 60;
-$recordTimeFormatted = sprintf("%02dm%02d", $minutes, $seconds);
+// Records battus aujourd'hui, tous jeux confondus
+$recordsBeatenToday = countRecordsBeatenToday();
 
 // Liste des jeux (table `game`)
 $games = getGames();
@@ -128,7 +128,7 @@ include __DIR__ . '/partials/header-terminé.php';
             </div>
             <div class="stat-container">
                 <p class="stat-number"><?= $recordTimeFormatted ?></p>
-                <p class="stat-label">Record time</p>
+                <p class="stat-label"><?= htmlspecialchars($recordLabel) ?></p>
             </div>
             <div class="stat-container">
                 <p class="stat-number"><?= $totalPlayers ?></p>

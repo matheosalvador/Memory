@@ -1,5 +1,6 @@
 <?php 
 require_once 'database.php';
+require_once 'records.php';
 $pdo = getPDO();
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -41,7 +42,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    $difficulty = (string)$difficulty;
+    if (!in_array($difficulty, ['1', '2', '3'], true)) {
+        echo json_encode(['status' => 'ERROR', 'message' => 'Invalid difficulty']);
+        exit;
+    }
+
     try {
+        $pdo->beginTransaction();
+
         $stmt = $pdo->prepare("
             INSERT INTO score (user_id, game_id, difficulty, time, data, created_at)
             VALUES (:user_id, :game_id, :difficulty, :time, :data, NOW())
@@ -55,9 +64,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ':data'       => $data ? json_encode($data) : null
         ]);
 
-        echo json_encode(['status' => 'OK', 'message' => 'Score saved', 'id' => $pdo->lastInsertId()]);
+        $scoreId = $pdo->lastInsertId();
+
+        // Jeu chronométré : nouveau record ?
+        $newRecord = updateRecord($pdo, $game_id, $difficulty, $time, (int)$user_id);
+
+        $pdo->commit();
+
+        echo json_encode(['status' => 'OK', 'message' => 'Score saved', 'id' => $scoreId, 'new_record' => $newRecord]);
     } 
     catch (PDOException $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
         echo json_encode(['status' => 'ERROR', 'message' => 'DB error: ' . $e->getMessage()]);
     }
 

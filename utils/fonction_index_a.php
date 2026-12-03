@@ -8,30 +8,7 @@ function getGamesPlayed() {
     return $result ? (int)$result['total'] : 0;
 }
 
-function getRecordByDifficulty($difficulty) {
-    $pdo = getPDO();
-    $stmt = $pdo->prepare("
-        SELECT r.record_time, r.player_id, u.pseudo
-        FROM records r
-        LEFT JOIN main_user u ON r.player_id = u.id
-        WHERE r.difficulty = :difficulty
-    ");
-    $stmt->execute(['difficulty' => $difficulty]);
-    $record = $stmt->fetch(PDO::FETCH_ASSOC);
-    return $record ? $record : ['record_time' => 0, 'player_id' => null, 'pseudo' => null];
-}
-
-function getRecordsBeatenToday($difficulty) {
-    $pdo = getPDO();
-    $stmt = $pdo->prepare("
-        SELECT COUNT(*) AS count
-        FROM record_history
-        WHERE difficulty = :difficulty AND beaten_at = CURDATE()
-    ");
-    $stmt->execute(['difficulty' => $difficulty]);
-    $result = $stmt->fetch(PDO::FETCH_ASSOC);
-    return $result ? (int)$result['count'] : 0;
-}
+// Records : voir utils/records.php
 
 function getTotalPlayers() {
     $pdo = getPDO();
