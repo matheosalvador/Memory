@@ -2,6 +2,7 @@
 // Chemin vers tes fonctions helper et la base
 require_once(__DIR__ . '/../utils/helper.php');
 require_once(__DIR__ . '/../utils/database.php');
+require_once(__DIR__ . '/../utils/validators.php');
 
 session_start();
 
@@ -16,21 +17,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $confirm_password = $_POST['confirm_password'] ?? '';
 
     // Validation email
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if (!isValidEmail($email)) {
         $errors[] = "Invalid email.";
     }
 
     // Validation pseudo
-    if (strlen($pseudo) < 4) {
-        $errors[] = "The pseudo must be at least 4 characters long.";
+    if (!isValidPseudo($pseudo)) {
+        $errors[] = "The pseudo must be between " . PSEUDO_MIN_LENGTH . " and " . PSEUDO_MAX_LENGTH . " characters long.";
     }
 
     // Validation mot de passe
     if ($password !== $confirm_password) {
         $errors[] = "Passwords do not match.";
     }
-    if (!preg_match('/^(?=.*[A-Z])(?=.*\d)(?=.*[\W]).{8,}$/', $password)) {
-        $errors[] = "The password must contain at least 8 characters, one uppercase letter, one number, and one special character.";
+    if (!isStrongPassword($password)) {
+        $errors[] = PASSWORD_RULE_MESSAGE;
     }
 
     // Vérification existence email ou pseudo

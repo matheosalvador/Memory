@@ -18,11 +18,6 @@ function checkUserPassword(int $id, string $password): bool {
     return $hash !== false && password_verify($password, $hash);
 }
 
-/** Même règle qu'à l'inscription : 8 caractères, une majuscule, un chiffre, un caractère spécial. */
-function isStrongPassword(string $password): bool {
-    return (bool)preg_match('/^(?=.*[A-Z])(?=.*\d)(?=.*[\W]).{8,}$/', $password);
-}
-
 /**
  * Met à jour l'email et/ou le mot de passe.
  * $newPassword = null → le mot de passe ne change pas.

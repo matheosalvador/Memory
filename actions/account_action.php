@@ -8,6 +8,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 require_once __DIR__ . '/../utils/database.php';
+require_once __DIR__ . '/../utils/validators.php';
 require_once __DIR__ . '/userUpdate.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -34,7 +35,7 @@ if ($currentPassword === '' || !checkUserPassword($id, $currentPassword)) {
 }
 
 // Email
-if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 255) {
+if (!isValidEmail($email)) {
     $errors[] = 'Invalid email.';
 } elseif (checkEmailExists($email, $id)) {
     $errors[] = 'Email already in use.';
@@ -43,7 +44,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 255) {
 // Nouveau mot de passe (facultatif)
 if ($newPassword !== '') {
     if (!isStrongPassword($newPassword)) {
-        $errors[] = 'The new password must contain at least 8 characters, one uppercase letter, one number, and one special character.';
+        $errors[] = 'New password: ' . PASSWORD_RULE_MESSAGE;
     } elseif ($newPassword !== $confirmPassword) {
         $errors[] = 'The two new passwords do not match.';
     }

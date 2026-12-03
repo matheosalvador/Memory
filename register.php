@@ -53,7 +53,7 @@ unset($_SESSION['errors'], $_SESSION['success'], $_SESSION['old']);
                         <label for="email">Email</label>
                         <input class="input" name="email" type="email" placeholder="Example@email.com" required value="<?= htmlspecialchars($old['email']) ?>">
                         <label for="pseudo">Pseudo</label>
-                        <input class="input" name="pseudo" type="text" placeholder="4 characters min" required value="<?= htmlspecialchars($old['pseudo']) ?>">
+                        <input class="input" name="pseudo" type="text" placeholder="4 to 25 characters" required minlength="4" maxlength="25" value="<?= htmlspecialchars($old['pseudo']) ?>">
                         <label for="password">Password</label>
                         <input class="input" name="password" id="password" type="password" placeholder="Minimum 8 characters" required minlength="8">
 
