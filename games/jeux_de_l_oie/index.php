@@ -7,11 +7,11 @@ $currentGame = getCurrentGame();
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeu de l'Oie – Configuration</title>
+    <title>Game of the Goose – Setup</title>
 
     <!-- Feuilles de style -->
     <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/main.css">
@@ -25,25 +25,25 @@ $currentGame = getCurrentGame();
 <?php include "../../partials/header.php"; ?>
 
 <div class="config-container">
-    <h1>⚙ Configuration du Jeu de l'Oie</h1>
+    <h1>⚙ Game of the Goose – Setup</h1>
 
     <form action="game.php" method="POST" class="config-form">
 
         <!-- Choix du nombre de joueurs -->
-        <label for="playerCount">Nombre de joueurs :</label>
+        <label for="playerCount">Number of players:</label>
         <select name="playerCount" id="playerCount" required>
-            <option value="2">2 joueurs</option>
-            <option value="3">3 joueurs</option>
-            <option value="4">4 joueurs</option>
+            <option value="2">2 players</option>
+            <option value="3">3 players</option>
+            <option value="4">4 players</option>
         </select>
 
         <hr>
 
         <!-- Choix du mode de jeu -->
-        <label for="mode">Mode de jeu :</label>
+        <label for="mode">Game mode:</label>
         <select name="mode" id="mode">
-            <option value="pvp">Joueur vs Joueur</option>
-            <option value="pvai">Joueur vs IA</option>
+            <option value="pvp">Player vs Player</option>
+            <option value="pvai">Player vs AI</option>
         </select>
 
         <hr>
@@ -54,7 +54,7 @@ $currentGame = getCurrentGame();
         <hr>
 
         <!-- Lancer la partie -->
-        <button type="submit" class="btn-start">🚀 Lancer la partie</button>
+        <button type="submit" class="btn-start">🚀 Start the game</button>
     </form>
 </div>
 
@@ -69,9 +69,9 @@ $currentGame = getCurrentGame();
             const div = document.createElement('div');
             div.className = 'player-block';
             div.innerHTML = `
-                <h3>Joueur ${i}</h3>
-                <label>Nom :</label>
-                <input type="text" name="playerName[]" placeholder="Nom du joueur ${i}" required>
+                <h3>Player ${i}</h3>
+                <label>Name:</label>
+                <input type="text" name="playerName[]" placeholder="Player ${i} name" maxlength="20" required>
             `;
             playersConfigDiv.appendChild(div);
         }

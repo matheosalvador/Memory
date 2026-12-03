@@ -56,7 +56,7 @@ function initPlayers() {
     for (let i = 1; i <= window.PLAYER_COUNT; i++) {
         players.push({
             id: i,
-            name: window.PLAYER_NAMES[i-1] || `Joueur ${i}`,
+            name: window.PLAYER_NAMES[i-1] || `Player ${i}`,
             position: 1,
             skip: 0,
             turns: 0, // compteur de tours
@@ -97,15 +97,15 @@ function processSpecialCases(player) {
 
 function getCaseName(pos) {
     const special = specialCases[pos];
-    if (!special) return "Case normale";
+    if (!special) return "Normal square";
     switch (special.type) {
-        case "bridge": return "Pont (+6)";
-        case "goose": return "Oie";
-        case "inn": return "Auberge (skip 1)";
-        case "well": return "Puits (skip 2)";
-        case "labyrinth": return "Labyrinthe (retour 30)";
-        case "death": return "Mort (retour 1)";
-        default: return "Case spéciale";
+        case "bridge": return "Bridge (+6)";
+        case "goose": return "Goose";
+        case "inn": return "Inn (skip 1)";
+        case "well": return "Well (skip 2)";
+        case "labyrinth": return "Maze (back to 30)";
+        case "death": return "Death (back to 1)";
+        default: return "Special square";
     }
 }
 
@@ -126,7 +126,7 @@ function getMovePath(player, diceRoll) {
 function displayMovePath(player, diceRoll) {
     const path = getMovePath(player, diceRoll);
     const pathNames = path.map(pos => getCaseName(pos));
-    caseInfo.textContent = `Cases à parcourir : ${path.join(" → ")} (${pathNames.join(" → ")})`;
+    caseInfo.textContent = `Squares to move: ${path.join(" → ")} (${pathNames.join(" → ")})`;
 }
 
 // ============================================================
@@ -167,10 +167,10 @@ function saveScore(player) {
     })
     .then(res => res.json())
     .then(data => {
-        if (data.status === "OK") console.log("Score enregistré ! ID:", data.id);
-        else console.error("Erreur score :", data.message);
+        if (data.status === "OK") console.log("Score saved! ID:", data.id);
+        else console.error("Score error:", data.message);
     })
-    .catch(err => console.error("Erreur fetch :", err));
+    .catch(err => console.error("Fetch error:", err));
 }
 
 // ============================================================
@@ -179,8 +179,8 @@ function saveScore(player) {
 function nextPlayer() {
     currentPlayer = (currentPlayer + 1) % players.length;
     const p = players[currentPlayer];
-    turnInfo.textContent = `Tour du joueur ${p.name}`;
-    caseInfo.textContent = `Prochaine case : ${getCaseName(p.position)}`;
+    turnInfo.textContent = `${p.name}'s turn`;
+    caseInfo.textContent = `Next square: ${getCaseName(p.position)}`;
     rollBtn.disabled = p.isAI;
     if (p.isAI) setTimeout(playTurn, 900);
 }
@@ -192,7 +192,7 @@ function playTurn() {
     p.turns++;
 
     if (p.skip > 0) {
-        alert(`${p.name} passe son tour.`);
+        alert(`${p.name} skips this turn.`);
         p.skip--;
         return nextPlayer();
     }
@@ -209,13 +209,13 @@ function playTurn() {
         }
     }
 
-    diceResult.textContent = `Résultat : ${result}`;
+    diceResult.textContent = `Result: ${result}`;
     p.position += result;
     if (p.position > TOTAL_CASES) p.position = TOTAL_CASES - (p.position - TOTAL_CASES);
 
     if (p.position === TOTAL_CASES) {
         renderTokens();
-        alert(`🎉 ${p.name} gagne !`);
+        alert(`🎉 ${p.name} wins!`);
         rollBtn.disabled = true;
         caseInfo.textContent = "";
 
@@ -235,6 +235,6 @@ createBoard();
 spiralLayout();
 initPlayers();
 renderTokens();
-turnInfo.textContent = `Tour du joueur ${players[currentPlayer].name}`;
-caseInfo.textContent = `Prochaine case : ${getCaseName(players[currentPlayer].position)}`;
+turnInfo.textContent = `${players[currentPlayer].name}'s turn`;
+caseInfo.textContent = `Next square: ${getCaseName(players[currentPlayer].position)}`;
 rollBtn.addEventListener("click", playTurn);

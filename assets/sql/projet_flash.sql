@@ -167,8 +167,8 @@ CREATE TABLE contact_message (
 -- Les 3 jeux du site
 INSERT INTO game (id, game_name, slug, icon, description, image, audio, sort_order) VALUES
 (1, 'Power Of Memory', 'memory',        '🧠', 'Challenge your memory by flipping cards: simple, fast and addictive!',               'memory.jpg', 'accueil/memorygame.mp3', 1),
-(2, 'Puissance 4',     'puissance_4',   '⭕', 'Face a friend or the AI in this timeless strategy classic. Align four tokens to win!', 'game3.jpg',  'accueil/puissance4.mp3', 2),
-(3, 'Jeu de l''oie',   'jeux_de_l_oie', '🎲', 'Roll the dice and race up to 4 players to the end of the goose board!',              'game2.jpg',  'accueil/doctorwho.mp3',  3);
+(2, 'Connect 4',       'puissance_4',   '⭕', 'Face a friend or the AI in this timeless strategy classic. Align four tokens to win!', 'game3.jpg',  'accueil/puissance4.mp3', 2),
+(3, 'Game of the Goose', 'jeux_de_l_oie', '🎲', 'Roll the dice and race up to 4 players to the end of the goose board!',              'game2.jpg',  'accueil/doctorwho.mp3',  3);
 
 -- Comptes de test, mot de passe : Memory2026!
 INSERT INTO main_user (id, email, mdp, pseudo) VALUES

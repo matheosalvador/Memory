@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (boardDiv) boardDiv.innerHTML = "";
         currentPlayer = "red";
         totalTurns = 0;
-        if (currentPlayerSpan) currentPlayerSpan.textContent = "Rouge";
+        if (currentPlayerSpan) currentPlayerSpan.textContent = "Red";
         warningPlayed = false;
         gameOver = false;
         winPopup?.classList.add("hidden");
@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const iaJustPlayed = currentPlayer === "yellow";
         currentPlayer = currentPlayer === "red" ? "yellow" : "red";
-        if (currentPlayerSpan) currentPlayerSpan.textContent = currentPlayer === "red" ? "Rouge" : "Jaune";
+        if (currentPlayerSpan) currentPlayerSpan.textContent = currentPlayer === "red" ? "Red" : "Yellow";
 
         if (iaJustPlayed && modeSelect && modeSelect.value === "ia") detectThreat();
         if (currentPlayer === "yellow" && modeSelect && modeSelect.value === "ia") {
@@ -158,9 +158,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 body: JSON.stringify(payload)
             });
             const json = await res.json();
-            console.log("Score enregistré:", json);
+            console.log("Score saved:", json);
         } catch(err) {
-            console.error("Erreur enregistrement score:", err);
+            console.error("Score save error:", err);
         }
     }
 
@@ -329,7 +329,17 @@ document.addEventListener("DOMContentLoaded", () => {
     function endWin(winner) {
         gameOver = true;
         winPopup?.classList.remove("hidden");
-        if (winnerPlayer) winnerPlayer.textContent = (winner === "draw") ? "Égalité" : (winner === "red" ? "Rouge" : "Jaune");
+        const winnerTitle = document.getElementById("winner-title");
+        const winnerSub = document.getElementById("winner-sub");
+        if (winner === "draw") {
+            if (winnerTitle) winnerTitle.textContent = "It's a draw!";
+            if (winnerSub) winnerSub.textContent = "The board is full.";
+        } else {
+            if (winnerTitle) winnerTitle.textContent = "Congratulations!";
+            if (winnerSub) winnerSub.innerHTML = '<span id="winner-player"></span> wins.';
+            const player = document.getElementById("winner-player");
+            if (player) player.textContent = winner === "red" ? "Red" : "Yellow";
+        }
         const audio = winPopup?.querySelector("#winner-title")?.dataset?.audio;
         if (audio) try { new Audio(audio).play(); } catch(e) {}
     }
@@ -381,7 +391,7 @@ document.addEventListener("DOMContentLoaded", () => {
             difficultySelect.appendChild(opt);
         }
         difficultySelect.value = "nightmare";
-        alert("🔥 Mode NIGHTMARE débloqué ! Bonne chance vous en aurez besoin.");
+        alert("🔥 NIGHTMARE mode unlocked! Good luck, you will need it.");
         updateBackgroundMusic();
     }
 

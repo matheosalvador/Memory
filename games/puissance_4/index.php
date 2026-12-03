@@ -16,7 +16,7 @@ $currentGame = getCurrentGame();
     <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/chat.css">
     <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/main.css">
     <link rel="icon" type="image/png" href="<?= getBaseUrl(); ?>/assets/images/favicon.ico">
-    <title>Puissance 4</title>
+    <title>Connect 4</title>
 </head>
 
 <body>
@@ -28,10 +28,10 @@ $currentGame = getCurrentGame();
     <div class="popup-content">
         <h2 id="winner-title" 
             data-audio="<?= getBaseUrl(); ?>/assets/audio/footer-contact-puissance4/travailsup.mp3">
-            Félicitations !
+            Congratulations!
         </h2>
-        <p id="winner-sub">Le joueur <span id="winner-player"></span> a gagné.</p>
-        <button class="restartbtn">Recommencer</button>
+        <p id="winner-sub"><span id="winner-player"></span> wins.</p>
+        <button class="restartbtn">Play again</button>
     </div>
 </div>
 
@@ -45,35 +45,35 @@ $currentGame = getCurrentGame();
     <div class="popup-content lose">
         <h2 id="lose-title"
             data-audio="<?= getBaseUrl(); ?>/assets/audio/footer-contact-puissance4/sonloose1.mp3">
-            Défaite…
+            Defeat…
         </h2>
-        <p id="lose-sub">L'IA t’a battu.</p>
-        <button class="restartbtn">Réessayer</button>
+        <p id="lose-sub">The AI beat you.</p>
+        <button class="restartbtn">Try again</button>
     </div>
 </div>
 
 <section class="puissance4-game">
-    <h1 class="wwline">Puissance 4</h1>
-    <p class="wwline">Clique sur une colonne pour déposer un jeton. Le premier qui aligne 4 gagne.</p>
+    <h1 class="wwline">Connect 4</h1>
+    <p class="wwline">Click a column to drop a token. The first to line up 4 wins.</p>
 
     <div class="game-settings">
-        <label for="mode">Mode de jeu :</label>
+        <label for="mode">Game mode:</label>
         <select id="mode">
-            <option value="ia" selected>Joueur vs IA</option>
-            <option value="pvp">Joueur vs Joueur</option>
+            <option value="ia" selected>Player vs AI</option>
+            <option value="pvp">Player vs Player</option>
         </select>
 
-        <label for="difficulty">Difficulté :</label>
+        <label for="difficulty">Difficulty:</label>
         <select id="difficulty">
-            <option value="easy">Facile</option>
-            <option value="medium">Moyenne</option>
-            <option value="hard">Difficile</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
         </select>
     </div>
 
     <div class="controls">
-        <div class="current-player">Joueur actuel : <span id="currentPlayer">Rouge</span></div>
-        <button id="resetBtn">Nouvelle partie</button>
+        <div class="current-player">Current player: <span id="currentPlayer">Red</span></div>
+        <button id="resetBtn">New game</button>
     </div>
 
     <!-- IMPORTANT : data-warning ajouté ici pour que le JS puisse lire WARNING_SOUND -->

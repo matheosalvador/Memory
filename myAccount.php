@@ -29,7 +29,7 @@ $stmt->execute(['id' => $_SESSION['user_id']]);
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 // Si l'utilisateur n'existe pas (cas rare)
 if (!$user) {
-    echo "<p class='title-acc'>Utilisateur introuvable.</p>";
+    echo "<p class='title-acc'>User not found.</p>";
     exit();
 }
 
@@ -70,7 +70,7 @@ include 'partials/header.php';
                 <div class="title-acc">
                     <input type="file" class="hidden-input" id="file" name="picture_change" required
                         accept="image/png,image/jpeg,image/gif,image/webp">
-                    <label for="file" class="button">Uploader un fichier</label>
+                    <label for="file" class="button">Upload a file</label>
                 </div>
                 <p class="title-acc picture-hint">PNG, JPG, GIF or WebP · 2 MB max</p>
                 <div class="title-acc">
@@ -81,7 +81,7 @@ include 'partials/header.php';
             </form>
             
             <div>
-                <span class="title-acc fs-35" data-audio="assets/audio/footer-contact-puissance4/profil.mp3">Profil</span>
+                <span class="title-acc fs-35" data-audio="assets/audio/footer-contact-puissance4/profil.mp3">Profile</span>
             </div>
             
             <hr class="line-acc">
@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
         el.addEventListener('click', () => {
             const audioSrc = el.getAttribute('data-audio');
             const audio = new Audio(audioSrc);
-            audio.play().catch(err => console.error("Erreur audio :", err));
+            audio.play().catch(err => console.error("Audio error:", err));
         });
     });
 });

@@ -16,16 +16,16 @@ if ($players < 2 || $players > 4) $players = 2;
 $playerNames = isset($_POST['playerName']) && is_array($_POST['playerName']) ? $_POST['playerName'] : [];
 for ($i = 0; $i < $players; $i++) {
     if (!isset($playerNames[$i]) || empty(trim($playerNames[$i]))) {
-        $playerNames[$i] = "Joueur " . ($i + 1);
+        $playerNames[$i] = "Player " . ($i + 1);
     }
 }
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Jeu de l'Oie - Partie</title>
+    <title>Game of the Goose</title>
     <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/main.css">
     <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/style.css">
     <link rel="stylesheet" href="<?= getBaseUrl(); ?>/assets/css/chat.css">
@@ -38,11 +38,11 @@ for ($i = 0; $i < $players; $i++) {
 
 <div class="game-container">
 
-    <h1>🎲 Jeu de l'Oie</h1>
+    <h1>🎲 Game of the Goose</h1>
 
     <p>
-        <strong>Joueurs :</strong> <?= $players ?>  
-        | <strong>Mode :</strong> <?= strtoupper($mode) ?>
+        <strong>Players:</strong> <?= $players ?>  
+        | <strong>Mode:</strong> <?= strtoupper($mode) ?>
     </p>
 
     <!-- Plateau -->
@@ -50,10 +50,10 @@ for ($i = 0; $i < $players; $i++) {
 
     <!-- Actions -->
     <div class="actions">
-        <button id="rollDiceBtn">Lancer le dé</button>
-        <p id="diceResult">Résultat : -</p>
-        <p id="turnInfo">Tour du joueur 1</p>
-        <p id="caseInfo">Prochaine case : -</p>
+        <button id="rollDiceBtn">Roll the dice</button>
+        <p id="diceResult">Result: -</p>
+        <p id="turnInfo">Player 1's turn</p>
+        <p id="caseInfo">Next square: -</p>
     </div>
 
 </div>

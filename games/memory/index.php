@@ -27,8 +27,8 @@ $currentGame = getCurrentGame();
 
         <div id="endgame-popup" class="popup">
             <div class="popup-content">
-                <h2>Félicitations !</h2>
-                <p>Votre score est : <span id="score-value">0</span></p>
+                <h2>Congratulations!</h2>
+                <p>Your score: <span id="score-value">0</span></p>
                 <button id="restartbtn">Restart</button>
             </div>
         </div>
@@ -132,7 +132,7 @@ $currentGame = getCurrentGame();
                 if (konamiPos === konami.length) {
                     hintBtn.style.display = "inline-block"; // rend visible le bouton
                     hintBtn.classList.add("found");         // animation pop
-                    console.log("Konami code activé !");
+                    console.log("Konami code activated!");
                     konamiPos = 0;
                 }
             } else {

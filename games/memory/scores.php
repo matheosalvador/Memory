@@ -112,7 +112,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 container.querySelector('#bodytable').innerHTML = newTbody.innerHTML;
             }
         })
-        .catch(err => console.error('Erreur AJAX:', err));
+        .catch(err => console.error('AJAX error:', err));
     });
 });
 </script>

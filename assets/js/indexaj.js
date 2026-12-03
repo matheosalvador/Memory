@@ -18,8 +18,8 @@ function updatePlayersFields(count) {
     for (let i = 1; i <= count; i++) {
         playersConfig.innerHTML += `
             <div class="player-block">
-                <label>Nom du joueur ${i} :</label>
-                <input type="text" name="player${i}Name" placeholder="Joueur ${i}" required>
+                <label>Player ${i} name:</label>
+                <input type="text" name="player${i}Name" placeholder="Player ${i}" required>
             </div>
         `;
     }

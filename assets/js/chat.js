@@ -90,7 +90,7 @@
         const msg = chatInput.value.trim();
 
         if (msg.length < 3) {
-            alert('Votre message doit contenir au moins 3 caractères.');
+            alert('Your message must be at least 3 characters long.');
             return;
         }
 
@@ -107,7 +107,7 @@
                     chatInput.value = '';
                     loadMessages();
                 } else {
-                    alert(data.message || "Le message n'a pas pu être envoyé.");
+                    alert(data.message || "The message could not be sent.");
                 }
             })
             .catch(err => console.error('Chat send:', err));

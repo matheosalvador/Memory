@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // alerte si pas de carte trouvé
         if (files.length < pairsCount) {
-            alert("Pas assez d’images dans ce thème !");
+            alert("Not enough images in this theme!");
             lockBoard = false;
             return;
         }

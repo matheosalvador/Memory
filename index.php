@@ -26,7 +26,7 @@ $games = getGames();
 ?>
 
 <!DOCTYPE HTML>
-<html lang="auto">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -102,7 +102,7 @@ include __DIR__ . '/partials/header.php';
         </div>
 
         <div class="info-image">
-            <img src="assets/images/image_complementaire.jpg" alt="Image complémentaire">
+            <img src="assets/images/image_complementaire.jpg" alt="Additional image">
             <div class="decor" style="top:10%; right:10%;"></div>
         </div>
     </div>
@@ -178,14 +178,14 @@ include __DIR__ . '/partials/header.php';
 
             <figure>
                 <a href="https://linktr.ee/tezc4t">
-                    <img src="assets/images/directeur_DA.png" alt="Photo du DA">
+                    <img src="assets/images/directeur_DA.png" alt="Art director photo">
                 </a>
                 <figcaption data-audio="assets/audio/accueil/vietnam.mp3">Interim Art Director</figcaption>
             </figure>
 
             <figure>
                 <a href="https://miwa.lol/aomigo">
-                    <img src="assets/images/volontaire.png" alt="Photo du volontaire">
+                    <img src="assets/images/volontaire.png" alt="Volunteer photo">
                 </a>
                 <figcaption data-audio="assets/audio/accueil/gaulois.mp3">Volunteer</figcaption>
             </figure>
