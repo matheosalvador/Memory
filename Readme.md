@@ -1,6 +1,24 @@
 # Readme.md
 Premier projet d'un site avec 3 jeux dessu. 
 
+## Installer la base de données
+
+1. Dans phpMyAdmin, créer une base vide `projet_flash` (interclassement `utf8mb4_general_ci`).
+2. La sélectionner, onglet **Importer**, choisir `assets/sql/projet_flash.sql`.
+   Le script crée toutes les tables et ajoute des données de test. Il refuse de tourner si les tables existent déjà.
+3. Renseigner les identifiants MySQL dans `utils/config.php`.
+
+Comptes de test (mot de passe `Memory2026!` pour les trois) :
+
+| Email | Pseudo |
+|---|---|
+| admin@memory.test | Admin |
+| player1@memory.test | Player1 |
+| player2@memory.test | Player2 |
+
+**Base déjà installée ?** Exécuter dans l'ordre les fichiers `assets/sql/migration_*.sql` qui n'ont pas encore été appliqués :
+`migration_etape1_jeux.sql`, `migration_etape2_tchat.sql`, `migration_etape2_contact.sql`, `migration_etape2_records.sql`.
+
 ## Ajouter un jeu
 
 La liste des jeux vient de la table `game`. Le menu de l'accueil, la section « Our games », la page More games et le filtre des scores se mettent à jour tout seuls.
@@ -40,4 +58,3 @@ La liste des jeux vient de la table `game`. Le menu de l'accueil, la section « 
    `image` : chemin depuis `assets/images/` · `audio` : chemin depuis `assets/audio/` (facultatif)
    Pour cacher un jeu sans le supprimer : `UPDATE game SET is_active = 0 WHERE slug = 'mon_jeu';`
 
-> Première installation : exécuter `assets/sql/migration_etape1_jeux.sql` une fois pour ajouter ces colonnes à la table `game`.

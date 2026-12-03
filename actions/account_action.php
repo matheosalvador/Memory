@@ -34,7 +34,7 @@ if ($currentPassword === '' || !checkUserPassword($id, $currentPassword)) {
 }
 
 // Email
-if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 256) {
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 255) {
     $errors[] = 'Invalid email.';
 } elseif (checkEmailExists($email, $id)) {
     $errors[] = 'Email already in use.';
