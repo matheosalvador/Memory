@@ -61,22 +61,6 @@ unset($_SESSION['errors'], $_SESSION['success']);
 							</button>
 						
 
-						<!-- Ligne de séparation -->
-						<div class="flex align-items-center">
-							<div class="border-bottom height-1 w-full"></div>
-							<div class="flex bg-white p1">
-								<span class="mt-3">Or</span>
-							</div>
-							<div class="border-bottom height-1 w-full"></div>
-						</div>
-
-						<!-- Bouton Google -->
-						<button id="google-button">
-							<div class="flex align-items-center justify-content-center gap-1">
-								<img id="google" width="25px" src="assets/images/google.png" />
-								<span>Sign in with Google</span>
-							</div>
-						</button>
 
 						<!-- Lien vers inscription -->
 						<span id="txt-link1">No account? <a href="register.php" id="link2">Sign up</a></span>
