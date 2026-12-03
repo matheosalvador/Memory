@@ -96,7 +96,11 @@
 
         const body = new URLSearchParams({ game_id: window.GAME_ID, message: msg });
 
-        fetch(`${window.CHAT_URL}?action=send`, { method: 'POST', body })
+        fetch(`${window.CHAT_URL}?action=send`, {
+            method: 'POST',
+            headers: { 'X-CSRF-Token': window.CSRF_TOKEN },
+            body
+        })
             .then(res => res.json())
             .then(data => {
                 if (data.status === 'OK') {

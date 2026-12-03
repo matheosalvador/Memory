@@ -17,13 +17,18 @@ $form    = [
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $form = getContactInput($_POST);
 
+    // Jeton CSRF : le formulaire doit venir de cette page
+    if (!isCsrfValid()) {
+        $errors[] = CSRF_ERROR;
+    }
+
     // Champ piège invisible : seul un robot le remplit, on fait comme si tout allait bien
     if (!empty($_POST['website'])) {
         header('Location: contact.php?sent=1#followc');
         exit;
     }
 
-    $errors = validateContact($form);
+    $errors = array_merge($errors, validateContact($form));
 
     if (!$errors && !saveContactMessage($form, $userId)) {
         $errors[] = 'Your message could not be sent, please try again later.';
@@ -107,6 +112,7 @@ $e = fn(string $field): string => htmlspecialchars($form[$field]);
 
 
         <form method="post" action="contact.php">
+            <?= csrfField() ?>
 
             <p id="subfolc">If you have any questions or even if you want to be part of our team, just let us know!</p>
             <br />

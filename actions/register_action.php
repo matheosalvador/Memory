@@ -11,6 +11,8 @@ $success = "";
 
 // Traitement du formulaire
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    requireCsrf('../register.php');
+
     $email = trim($_POST['email'] ?? '');
     $pseudo = trim($_POST['pseudo'] ?? '');
     $password = $_POST['password'] ?? '';

@@ -40,7 +40,10 @@ La liste des jeux vient de la table `game`. Le menu de l'accueil, la section « 
    ```js
    fetch('../../utils/fct-scores.php', {
        method: 'POST',
-       headers: { 'Content-Type': 'application/json' },
+       headers: {
+           'Content-Type': 'application/json',
+           'X-CSRF-Token': window.CSRF_TOKEN   // protection CSRF, donné par getGameIdScript()
+       },
        body: JSON.stringify({
            game_id: window.GAME_ID,
            difficulty: '1',          // '1', '2' ou '3'

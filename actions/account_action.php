@@ -11,6 +11,7 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once __DIR__ . '/../utils/database.php';
 require_once __DIR__ . '/../utils/validators.php';
 require_once __DIR__ . '/userUpdate.php';
+require_once __DIR__ . '/../utils/security.php';
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: ../login.php');
@@ -21,6 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ../myAccount.php');
     exit;
 }
+
+requireCsrf('../myAccount.php');
 
 $id              = (int)$_SESSION['user_id'];
 $email           = trim($_POST['email'] ?? '');

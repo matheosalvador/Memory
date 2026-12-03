@@ -8,6 +8,7 @@ require_once __DIR__ . '/../utils/env.php'; // affichage des erreurs (dev / prod
 --------------------------------------------------------- */
 session_start();
 require_once __DIR__ . '/../utils/database.php';
+require_once __DIR__ . '/../utils/security.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -55,6 +56,7 @@ if ($action === 'send') {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         chatReply(['status' => 'error', 'message' => 'POST required'], 405);
     }
+    requireCsrfJson();
 
     $msg    = trim($_POST['message'] ?? '');
     $length = mb_strlen($msg);

@@ -355,7 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             fetch('../../utils/fct-scores.php', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': window.CSRF_TOKEN },
                 body: JSON.stringify({
                     game_id: window.GAME_ID, // injecté par la page PHP (table game)
                     difficulty: currentDifficulty,

@@ -66,6 +66,7 @@ include 'partials/header-terminé.php';
             </div>
             
             <form action="actions/profile_action.php" method="post" enctype="multipart/form-data">
+                <?= csrfField() ?>
                 <div class="title-acc">
                     <input type="file" class="hidden-input" id="file" name="picture_change" required
                         accept="image/png,image/jpeg,image/gif,image/webp">
@@ -106,6 +107,7 @@ include 'partials/header-terminé.php';
                     <?php endif; ?>
             
             <form action="actions/account_action.php" method="post">
+                <?= csrfField() ?>
                 <div class="title-acc account-fields">
                     <label for="acc-email">Email</label>
                     <input class="input" id="acc-email" name="email" type="email" value="<?= htmlspecialchars($user['email']); ?>" required maxlength="256" autocomplete="email">

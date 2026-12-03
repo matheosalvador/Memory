@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/env.php'; // affichage des erreurs (dev / prod)
+require_once __DIR__ . '/security.php'; // jetons CSRF
 
 // Sert à trouver l'URL de base du site
 

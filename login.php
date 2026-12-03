@@ -50,6 +50,7 @@ unset($_SESSION['errors'], $_SESSION['success']);
 
 						<!--  Formulaire de connexion -->
 						<form class="form-login" action="actions/login_action.php" method="post">
+							<?= csrfField() ?>
 							<label for="email">Email</label>
 							<input class="input" name="email" type="email" placeholder="Example@email.com" required>
 

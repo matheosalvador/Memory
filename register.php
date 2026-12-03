@@ -50,6 +50,7 @@ unset($_SESSION['errors'], $_SESSION['success'], $_SESSION['old']);
 
                     <!-- Formulaire -->
                     <form class="form-login" action="actions/register_action.php" method="post">
+                        <?= csrfField() ?>
                         <label for="email">Email</label>
                         <input class="input" name="email" type="email" placeholder="Example@email.com" required value="<?= htmlspecialchars($old['email']) ?>">
                         <label for="pseudo">Pseudo</label>

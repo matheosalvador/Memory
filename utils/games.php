@@ -48,8 +48,8 @@ function getGameAudioUrl(array $game): ?string {
     return $game['audio'] ? getBaseUrl() . '/assets/audio/' . $game['audio'] : null;
 }
 
-/** Balise <script> qui donne l'id du jeu au JavaScript (window.GAME_ID). */
+/** Balises <script> qui donnent au JavaScript l'id du jeu (window.GAME_ID) et le jeton CSRF (window.CSRF_TOKEN). */
 function getGameIdScript(?array $game): string {
     $id = $game ? (int)$game['id'] : 'null';
-    return "<script>window.GAME_ID = $id;</script>";
+    return "<script>window.GAME_ID = $id;</script>" . csrfScript();
 }

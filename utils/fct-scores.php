@@ -2,6 +2,7 @@
 require_once __DIR__ . '/env.php'; // affichage des erreurs (dev / prod)
 require_once 'database.php';
 require_once 'records.php';
+require_once __DIR__ . '/security.php';
 $pdo = getPDO();
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -13,6 +14,8 @@ if (session_status() === PHP_SESSION_NONE) {
    Ajout du champ "data" pour les jeux non-Memory
 --------------------------------------------------------- */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    requireCsrfJson(); // en-tête X-CSRF-Token envoyé par le JS du jeu
 
     $input = json_decode(file_get_contents('php://input'), true);
 

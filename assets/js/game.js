@@ -162,7 +162,7 @@ function saveScore(player) {
 
     fetch('../../utils/fct-scores.php', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': window.CSRF_TOKEN },
         body: JSON.stringify(payload)
     })
     .then(res => res.json())

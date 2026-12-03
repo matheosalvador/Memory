@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../utils/env.php'; // affichage des erreurs (dev / prod)
+require_once __DIR__ . '/../utils/security.php';
 /* ---------------------------------------------------------
    PHOTO DE PROFIL
    - 2 Mo maximum, PNG / JPG / GIF / WebP seulement
@@ -88,6 +89,8 @@ function saveProfilePicture(array $file, int $userId): ?string {
 
     return null;
 }
+
+requireCsrf('../myAccount.php');
 
 $error = saveProfilePicture($_FILES['picture_change'] ?? [], (int)$_SESSION['user_id']);
 
